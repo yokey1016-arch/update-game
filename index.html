@@ -2,107 +2,112 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#120d2e">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#100825">
   <title>我的技能没有冷却</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="app-shell">
     <section id="homeScreen" class="screen home-screen active">
-      <div class="home-aura"></div>
-      <header class="hero">
-        <p class="eyebrow">Q版暗黑守城</p>
-        <h1>我的技能没有冷却</h1>
-        <p class="subtitle">守住城墙，打穿怪潮</p>
+      <div class="lobby-top">
+        <div class="profile-chip"><div class="avatar">⚔</div><div><strong>Lv.5</strong><span><i></i></span></div></div>
+        <div class="resource-chip"><b>●</b><strong id="topGold">0</strong><i>+</i></div>
+        <div class="resource-chip crystal"><b>◆</b><strong>120</strong><i>+</i></div>
+      </div>
+      <div class="home-scene" aria-hidden="true">
+        <div class="home-moon"></div>
+        <div class="distant-castle"></div>
+        <div class="home-mage">
+          <span class="home-hat"></span>
+          <span class="home-face">•ᴗ•</span>
+          <span class="home-staff">✦</span>
+        </div>
+      </div>
+
+      <header class="hero-title">
+        <span>暗黑魔幻守城</span>
+        <h1>我的技能<br>没有冷却</h1>
+        <p>守住城墙，打穿怪潮</p>
       </header>
 
-      <section class="stats-grid" aria-label="当前状态">
-        <div class="stat-card power">
-          <span>战斗力</span>
-          <strong id="homePower">100</strong>
-        </div>
-        <div class="stat-card coin">
-          <span>金币</span>
-          <strong id="homeGold">0</strong>
-        </div>
-        <div class="stat-card">
-          <span>武器等级</span>
-          <strong id="homeWeapon">Lv.1</strong>
-        </div>
-        <div class="stat-card">
-          <span>火雨术 CD</span>
-          <strong id="homeCooldown">8秒</strong>
-        </div>
+      <section class="home-stats" aria-label="当前状态">
+        <div class="mini-stat power"><i>⚔</i><span>战斗力<strong id="homePower">310</strong></span></div>
+        <div class="mini-stat coin"><i>●</i><span>金币<strong id="homeGold">0</strong></span></div>
+        <div class="mini-stat"><i>🔥</i><span>火雨术 CD<strong id="homeCooldown">8秒</strong></span></div>
       </section>
 
-      <section class="action-stack">
-        <button id="startLevel1" class="primary-btn">开始第 1 关</button>
-        <button id="openUpgrade" class="upgrade-btn">装备升级</button>
-      </section>
+      <div class="home-actions">
+        <button id="startLevel1" class="gold-button main-start"><span>开始挑战</span><small>第 1 关 · 新手怪潮</small></button>
+        <button id="openUpgrade" class="gear-button"><span>⚒</span>装备升级 <em id="homeWeapon">武器 Lv.1</em></button>
+        <button id="openLevels" class="gear-button"><span>▣</span>关卡选择 <em>挑战怪潮</em></button>
+      </div>
 
-      <section class="level-list" aria-label="关卡入口">
-        <button class="level-card" data-level="1">
-          <span>第 1 关</span>
-          <strong>新手怪潮</strong>
-        </button>
-        <button class="level-card" data-level="2">
-          <span>第 2 关</span>
-          <strong>高速突袭</strong>
-        </button>
-      </section>
-
-      <section class="howto">
-        <h2>玩法说明</h2>
-        <p>怪物会从右侧进攻，角色会自动攻击。点击火雨术可以清屏，通关获得金币，升级装备后挑战更高关卡。</p>
-      </section>
-
+      <section class="howto-card"><i>✦</i><div><strong>玩法说明</strong><p>自动攻击逼近城墙的怪物，火雨术就绪时点击清场。通关赚取金币，强化装备挑战更强怪潮。</p></div></section>
       <button id="resetSave" class="reset-btn">重置存档</button>
+      <nav class="lobby-nav">
+        <button class="active">♜<span>首页</span></button>
+        <button id="navUpgrade">⚒<span>装备</span></button>
+        <button disabled>▤<span>技能</span></button>
+        <button disabled>✥<span>天赋</span></button>
+        <button disabled>▣<span>商店</span></button>
+      </nav>
+    </section>
+
+    <section id="levelScreen" class="screen level-screen">
+      <div class="level-page-head">
+        <button id="levelBack" class="icon-back">‹</button>
+        <div><small>我的技能没有冷却</small><h2>关卡选择</h2></div>
+        <div class="resource-chip"><b>●</b><strong id="levelGold">0</strong></div>
+      </div>
+      <div class="level-page-list">
+        <article class="stage-card stage-one">
+          <div class="stage-title"><strong>第 1 关　新手怪潮</strong><b data-level-status="1">可挑战</b></div>
+          <div class="stage-preview"><span class="preview-portal"></span><i>●</i><i>●</i><i>●</i><em>♟</em></div>
+          <div class="stage-foot"><span>通关奖励　<b>● 80</b></span><button data-level="1">挑战</button></div>
+        </article>
+        <article class="stage-card stage-two">
+          <div class="stage-title"><strong>第 2 关　高速突袭</strong><b data-level-status="2">可挑战</b></div>
+          <div class="stage-preview"><span class="preview-portal"></span><i>◆</i><i>◆</i><i>◆</i><em>♟</em></div>
+          <div class="stage-foot"><span>通关奖励　<b>● 120</b></span><button data-level="2">挑战</button></div>
+        </article>
+      </div>
+      <div class="locked-modes"><div>🔒<span>无尽试炼</span></div><div>🔒<span>深渊之塔</span></div></div>
     </section>
 
     <section id="battleScreen" class="screen battle-screen">
       <header class="battle-top">
-        <div>
-          <span>关卡</span>
-          <strong id="battleLevelName">第 1 关</strong>
-        </div>
-        <div>
-          <span>城墙</span>
-          <strong id="wallHp">100/100</strong>
-        </div>
-        <div>
-          <span>剩余</span>
-          <strong id="monsterRemain">0</strong>
-        </div>
-        <div>
-          <span>金币</span>
-          <strong id="battleGold">0</strong>
-        </div>
+        <div><span>关卡</span><strong id="battleLevelName">第 1 关</strong></div>
+        <div class="hp-status"><span>城墙血量</span><strong id="wallHp">100/100</strong></div>
+        <div><span>剩余</span><strong id="monsterRemain">0</strong></div>
+        <div><span>金币</span><strong id="battleGold">0</strong></div>
       </header>
 
       <div id="battleField" class="battle-field">
         <div id="screenShake" class="screen-shake">
-          <div class="moon"></div>
-          <div class="ground"></div>
-          <div class="wall">
+          <div class="portal"><span></span></div>
+          <div class="lane lane-one"></div>
+          <div class="lane lane-two"></div>
+          <div class="lane lane-three"></div>
+          <div class="bottom-wall">
             <div class="wall-hp-bar"><i id="wallHpBar"></i></div>
-            <div class="hero-mage">
-              <span class="mage-hat"></span>
+            <div id="battleMage" class="battle-mage">
+              <span class="mage-cape"></span>
+              <span class="mage-hair"></span>
               <span class="mage-face">•ᴗ•</span>
+              <span class="mage-body"></span>
+              <span class="mage-staff">◆</span>
             </div>
           </div>
+          <div id="buffTray" class="buff-tray"></div>
           <div id="entities" class="entities"></div>
           <div id="effects" class="effects"></div>
         </div>
       </div>
 
       <footer class="skill-bar">
-        <button id="skillButton" class="skill-button ready">
-          <span class="skill-icon">🔥</span>
-          <strong>火雨术</strong>
-          <em id="skillCdText">就绪</em>
-        </button>
-        <button id="backHomeInBattle" class="small-dark-btn">返回</button>
+        <button id="skillButton" class="skill-button ready"><span class="skill-icon">🔥</span><strong>火雨术</strong><em id="skillCdText">就绪</em></button>
+        <button id="backHomeInBattle" class="back-button">返回</button>
       </footer>
     </section>
   </main>
@@ -110,47 +115,33 @@
   <div id="upgradeModal" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card upgrade-panel">
       <button class="close-btn" data-close="upgradeModal">×</button>
-      <h2>装备升级</h2>
-      <p class="panel-tip">金币会变成更快的攻击、更高的伤害、更短的冷却。</p>
+      <div class="modal-heading"><span>⚒</span><div><h2>装备升级</h2><p>强化你的守城火力</p></div></div>
       <div class="upgrade-list">
-        <article class="upgrade-item">
-          <div>
-            <span>魔晶武器</span>
-            <strong id="weaponLevelText">Lv.1</strong>
-            <p>攻击力提升，子弹更亮。</p>
-          </div>
-          <button data-upgrade="weapon">升级</button>
-        </article>
-        <article class="upgrade-item">
-          <div>
-            <span>急速咒纹</span>
-            <strong id="speedLevelText">Lv.1</strong>
-            <p>自动攻击间隔减少。</p>
-          </div>
-          <button data-upgrade="speed">升级</button>
-        </article>
-        <article class="upgrade-item">
-          <div>
-            <span>冷却核心</span>
-            <strong id="cooldownLevelText">Lv.1</strong>
-            <p>火雨术释放更频繁。</p>
-          </div>
-          <button data-upgrade="cooldown">升级</button>
-        </article>
+        <article class="upgrade-item"><div class="upgrade-icon weapon-icon">⚔</div><div class="upgrade-copy"><span>武器升级 <strong id="weaponLevelText">Lv.1</strong></span><p id="weaponAttr">攻击力 12</p><em id="weaponNext">下一等级：攻击力 21</em></div><button data-upgrade="weapon">50 金币</button></article>
+        <article class="upgrade-item"><div class="upgrade-icon speed-icon">➹</div><div class="upgrade-copy"><span>攻速升级 <strong id="speedLevelText">Lv.1</strong></span><p id="speedAttr">攻击间隔 700ms</p><em id="speedNext">下一等级：530ms</em></div><button data-upgrade="speed">60 金币</button></article>
+        <article class="upgrade-item"><div class="upgrade-icon cd-icon">⌛</div><div class="upgrade-copy"><span>冷却升级 <strong id="cooldownLevelText">Lv.1</strong></span><p id="cooldownAttr">火雨术 CD 8秒</p><em id="cooldownNext">下一等级：6.5秒</em></div><button data-upgrade="cooldown">70 金币</button></article>
       </div>
+      <div class="power-summary"><span>当前战斗力<strong id="upgradePower">310</strong></span><span>下次提升<strong id="upgradeGain">+60</strong></span></div>
       <div id="upgradeMessage" class="upgrade-message">当前金币：0</div>
     </div>
   </div>
 
+  <div id="runUpgradeModal" class="modal hidden run-modal" role="dialog" aria-modal="true">
+    <div class="modal-card run-panel">
+      <h2>选择本局强化</h2>
+      <p>黑潮正在逼近，选择一项魔法铭刻强化本局战斗。</p>
+      <div id="runUpgradeChoices" class="run-choices"></div>
+    </div>
+  </div>
+
   <div id="resultModal" class="modal hidden" role="dialog" aria-modal="true">
-    <div class="modal-card result-card">
+    <div id="resultCard" class="modal-card result-card victory">
+      <div class="result-emblem" id="resultEmblem">★</div>
       <h2 id="resultTitle">通关成功</h2>
-      <p id="resultDesc">获得金币</p>
+      <p id="resultDesc">怪潮已经被打穿</p>
       <div class="result-reward" id="resultReward">+80 金币</div>
-      <div class="result-actions">
-        <button id="resultHome" class="primary-btn">返回首页</button>
-        <button id="resultNext" class="upgrade-btn">挑战下一关</button>
-      </div>
+      <div class="result-power" id="resultPower">当前战斗力 310</div>
+      <div class="result-actions"><button id="resultHome" class="dark-button">返回首页</button><button id="resultNext" class="gold-button">下一关</button></div>
     </div>
   </div>
 
